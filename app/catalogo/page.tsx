@@ -4,6 +4,7 @@ import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
+import AnimateIn from "@/components/AnimateIn";
 import { products } from "@/lib/products";
 
 type Category = "todos" | "proteina" | "creatina" | "preentrenamiento";
@@ -119,8 +120,10 @@ export default function CatalogoPage() {
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                {filtered.map((product) => (
-                  <ProductCard key={product.id} product={product} />
+                {filtered.map((product, i) => (
+                  <AnimateIn key={product.id} variant="scale" delay={i * 60}>
+                    <ProductCard product={product} />
+                  </AnimateIn>
                 ))}
               </div>
             )}

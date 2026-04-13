@@ -24,6 +24,50 @@ body {
   font-family: var(--font-inter), Arial, Helvetica, sans-serif;
 }
 
+/* ── Keyframes ───────────────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94) translateY(14px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(6px); }
+}
+
+/* ── Hero entrance (CSS-only, no JS) ─────────────────────────────────────── */
+.hero-label    { animation: fadeIn  0.5s ease-out 0.05s both; }
+.hero-title    { animation: fadeUp  0.75s ease-out 0.15s both; }
+.hero-subtitle { animation: fadeUp  0.7s  ease-out 0.3s  both; }
+.hero-cta      { animation: scaleIn 0.6s  ease-out 0.45s both; }
+.hero-scroll   { animation: fadeIn  1s    ease-out 0.9s  both; }
+.hero-scroll-dot { animation: scrollBounce 1.8s ease-in-out 1.5s infinite; }
+
+/* ── Scroll-triggered animations (toggled by AnimateIn component) ────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  will-change: opacity, transform;
+}
+.reveal.reveal--up    { transform: translateY(22px); }
+.reveal.reveal--scale { transform: scale(0.95) translateY(12px); }
+.reveal.reveal--left  { transform: translateX(-24px); }
+.reveal.reveal--right { transform: translateX(24px); }
+.reveal.reveal--fade  { transform: none; }
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none !important;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
