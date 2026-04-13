@@ -37,6 +37,12 @@ export default function Navbar() {
               Catálogo
             </Link>
             <Link
+              href="/stacks"
+              className="text-xs tracking-[0.2em] text-[#888888] hover:text-[#c8ff00] transition-colors uppercase"
+            >
+              Stacks
+            </Link>
+            <Link
               href="/#about"
               className="text-xs tracking-[0.2em] text-[#888888] hover:text-[#c8ff00] transition-colors uppercase"
             >
@@ -142,6 +148,13 @@ export default function Navbar() {
               className="text-sm tracking-[0.2em] text-[#888888] hover:text-white transition-colors uppercase"
             >
               Catálogo
+            </Link>
+            <Link
+              href="/stacks"
+              onClick={() => setMenuOpen(false)}
+              className="text-sm tracking-[0.2em] text-[#888888] hover:text-white transition-colors uppercase"
+            >
+              Stacks
             </Link>
             <Link
               href="/#about"

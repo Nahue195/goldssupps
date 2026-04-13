@@ -41,6 +41,10 @@ body {
   0%, 100% { transform: translateY(0); }
   50%       { transform: translateY(6px); }
 }
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50%       { transform: translateY(-18px) rotate(1deg); }
+}
 
 /* ── Hero entrance (CSS-only, no JS) ─────────────────────────────────────── */
 .hero-label    { animation: fadeIn  0.5s ease-out 0.05s both; }

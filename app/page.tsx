@@ -26,46 +26,113 @@ export default function HomePage() {
       <main className="flex-1">
 
         {/* ── HERO ── */}
-        <section className="relative flex items-center justify-center overflow-hidden pt-16 pb-24 min-h-[85vh]">
+        <section className="relative overflow-hidden min-h-[92vh] flex items-center">
           {/* Background grid */}
-          <div className="absolute inset-0" style={{
-            backgroundImage: "linear-gradient(rgba(200,255,0,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(200,255,0,0.03) 1px, transparent 1px)",
-            backgroundSize: "60px 60px",
+          <div className="absolute inset-0 pointer-events-none" style={{
+            backgroundImage: "linear-gradient(rgba(200,255,0,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(200,255,0,0.025) 1px, transparent 1px)",
+            backgroundSize: "72px 72px",
           }} />
-          {/* Radial glow */}
-          <div className="absolute inset-0" style={{
-            background: "radial-gradient(ellipse at center, rgba(200,255,0,0.05) 0%, transparent 70%)",
-          }} />
+          {/* Left glow */}
+          <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(200,255,0,0.07) 0%, transparent 60%)", filter: "blur(60px)" }} />
+          {/* Right glow (behind product) */}
+          <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(200,255,0,0.12) 0%, transparent 55%)", filter: "blur(50px)" }} />
 
-          <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
-            <p className="hero-label text-xs tracking-[0.4em] text-[#c8ff00] uppercase mb-5">
-              Performance · Precision · Power
-            </p>
-            <h1
-              className="hero-title font-[family-name:var(--font-display)] font-black leading-[1.05] text-white mb-6"
-              style={{ fontSize: "clamp(2.8rem,7vw,5.5rem)", textShadow: "0 0 80px rgba(200,255,0,0.15)" }}
-            >
-              COMBUSTIBLE PURO.
-              <br />
-              <span className="text-[#c8ff00]">RESULTADOS REALES.</span>
-            </h1>
-            <p className="hero-subtitle text-[#888888] text-base max-w-lg mx-auto mb-10 leading-relaxed">
-              Suplementos de élite formulados con ingredientes clínicamente dosificados para atletas que no negocian con sus resultados.
-            </p>
-            <div className="hero-cta">
-              <Link
-                href="/catalogo"
-                className="inline-block bg-[#c8ff00] text-black font-bold text-sm tracking-[0.2em] uppercase px-12 py-4 rounded-full hover:bg-white hover:scale-[1.04] active:scale-[0.97] transition-all duration-200 hover:shadow-[0_0_30px_rgba(200,255,0,0.4)]"
+          <div className="relative z-10 max-w-7xl mx-auto px-6 w-full grid md:grid-cols-2 gap-8 items-center pt-24 pb-16">
+
+            {/* ── Left: copy ── */}
+            <div>
+              <p className="hero-label text-[11px] tracking-[0.45em] text-[#c8ff00] uppercase mb-6 flex items-center gap-3">
+                <span className="w-8 h-px bg-[#c8ff00]/50" />
+                Performance · Precision · Power
+              </p>
+              <h1
+                className="hero-title font-[family-name:var(--font-display)] font-black leading-[0.95] text-white mb-7"
+                style={{ fontSize: "clamp(3rem,6vw,5.8rem)", textShadow: "0 0 100px rgba(200,255,0,0.12)" }}
               >
-                Comprar Ahora
-              </Link>
+                COMBUSTIBLE<br />
+                PURO.<br />
+                <span className="text-[#c8ff00]">RESULTADOS<br />REALES.</span>
+              </h1>
+              <p className="hero-subtitle text-[#666666] text-sm max-w-md mb-10 leading-relaxed">
+                Suplementos de élite formulados con ingredientes clínicamente dosificados para atletas que no negocian con sus resultados.
+              </p>
+
+              {/* CTAs */}
+              <div className="hero-cta flex flex-wrap items-center gap-4">
+                <Link
+                  href="/catalogo"
+                  className="inline-flex items-center gap-2 bg-[#c8ff00] text-black font-bold text-xs tracking-[0.25em] uppercase px-10 py-4 rounded-full hover:bg-white hover:scale-[1.04] active:scale-[0.97] transition-all duration-200 hover:shadow-[0_0_32px_rgba(200,255,0,0.45)]"
+                >
+                  Comprar Ahora
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                  </svg>
+                </Link>
+                <Link href="/stacks" className="text-xs tracking-[0.2em] text-[#888888] uppercase hover:text-white transition-colors border-b border-[#333333] hover:border-white pb-0.5">
+                  Ver Stacks →
+                </Link>
+              </div>
+
+              {/* Social proof strip */}
+              <div className="hero-subtitle mt-12 flex items-center gap-6 text-[#333333]">
+                <div>
+                  <p className="font-[family-name:var(--font-display)] text-2xl text-white font-black tracking-wide">5K+</p>
+                  <p className="text-[10px] uppercase tracking-widest text-[#444444] mt-0.5">Atletas</p>
+                </div>
+                <div className="w-px h-8 bg-[#222222]" />
+                <div>
+                  <p className="font-[family-name:var(--font-display)] text-2xl text-white font-black tracking-wide">4.9★</p>
+                  <p className="text-[10px] uppercase tracking-widest text-[#444444] mt-0.5">Rating</p>
+                </div>
+                <div className="w-px h-8 bg-[#222222]" />
+                <div>
+                  <p className="font-[family-name:var(--font-display)] text-2xl text-white font-black tracking-wide">100%</p>
+                  <p className="text-[10px] uppercase tracking-widest text-[#444444] mt-0.5">Natural</p>
+                </div>
+              </div>
+            </div>
+
+            {/* ── Right: product visual ── */}
+            <div className="hero-cta relative flex items-center justify-center h-[480px] md:h-[580px]">
+              {/* Spinning ring */}
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div className="w-[380px] h-[380px] rounded-full border border-[#c8ff00]/8 animate-[spin_30s_linear_infinite]"
+                  style={{ borderStyle: "dashed" }} />
+                <div className="absolute w-[300px] h-[300px] rounded-full border border-[#c8ff00]/5" />
+              </div>
+
+              {/* Product image */}
+              <div className="relative z-10 w-72 h-72 md:w-96 md:h-96" style={{ animation: "heroFloat 6s ease-in-out infinite" }}>
+                <Image
+                  src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=900&q=90&fit=crop"
+                  alt="Aislado de Suero — Gold's Supps"
+                  fill
+                  priority
+                  className="object-contain drop-shadow-2xl"
+                  sizes="(max-width: 768px) 288px, 384px"
+                />
+                {/* Glow under product */}
+                <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-48 h-12 pointer-events-none" style={{ background: "radial-gradient(ellipse, rgba(200,255,0,0.35) 0%, transparent 70%)", filter: "blur(16px)" }} />
+              </div>
+
+              {/* Floating pill: bestseller */}
+              <div className="hero-label absolute top-8 right-4 md:right-0 bg-[#0d0d0d] border border-[#c8ff00]/20 rounded-full px-4 py-2 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#c8ff00] animate-pulse" />
+                <span className="text-[10px] text-[#c8ff00] font-bold tracking-[0.2em] uppercase">#1 Vendido</span>
+              </div>
+
+              {/* Floating pill: protein stat */}
+              <div className="hero-label absolute bottom-16 left-0 md:-left-4 bg-[#0d0d0d] border border-[#1e1e1e] rounded-2xl p-3 min-w-[120px]">
+                <p className="font-[family-name:var(--font-display)] text-2xl text-[#c8ff00] font-black leading-none">25g</p>
+                <p className="text-[10px] text-[#555555] uppercase tracking-widest mt-1">Proteína pura</p>
+              </div>
             </div>
           </div>
 
           {/* Scroll indicator */}
-          <div className="hero-scroll absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[#444444]">
-            <span className="text-[10px] tracking-[0.3em] uppercase">Scroll</span>
-            <div className="hero-scroll-dot w-px h-8 bg-gradient-to-b from-[#444444] to-transparent" />
+          <div className="hero-scroll absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[#333333]">
+            <span className="text-[9px] tracking-[0.4em] uppercase">Scroll</span>
+            <div className="hero-scroll-dot w-px h-7 bg-gradient-to-b from-[#444444] to-transparent" />
           </div>
         </section>
 
